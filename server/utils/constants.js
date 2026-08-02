@@ -54,6 +54,32 @@ const ASSET_STATUS = {
   NOT_WORKING: 'not_working'
 };
 
+// Amenity booking status
+const BOOKING_STATUS = {
+  PENDING: 'pending',
+  APPROVED: 'approved',
+  REJECTED: 'rejected',
+  CANCELLED: 'cancelled',
+  COMPLETED: 'completed'
+};
+
+// Statuses that occupy a slot for conflict/capacity checks
+const BOOKING_ACTIVE_STATUSES = [BOOKING_STATUS.PENDING, BOOKING_STATUS.APPROVED];
+
+// Refund lifecycle for a cancelled/completed booking
+const REFUND_STATUS = {
+  NOT_APPLICABLE: 'not_applicable',
+  PENDING_REFUND: 'pending_refund',
+  REFUNDED: 'refunded',
+  FORFEITED: 'forfeited'
+};
+
+// Allowed slot durations for amenities (in minutes)
+const SLOT_DURATIONS = [30, 60, 120];
+
+// Upper bound for a single booking's attendee_count
+const MAX_ATTENDEE_COUNT = 50;
+
 module.exports = {
   MONTHLY_MAINTENANCE_AMOUNT,
   LATE_FEE_AMOUNT,
@@ -64,5 +90,10 @@ module.exports = {
   COMPLAINT_STATUS,
   EMERGENCY_STATUS,
   ASSET_TYPES,
-  ASSET_STATUS
+  ASSET_STATUS,
+  BOOKING_STATUS,
+  BOOKING_ACTIVE_STATUSES,
+  REFUND_STATUS,
+  SLOT_DURATIONS,
+  MAX_ATTENDEE_COUNT
 };

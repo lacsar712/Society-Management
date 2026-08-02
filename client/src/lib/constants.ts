@@ -47,6 +47,26 @@ export const ASSET_STATUS = {
   NOT_WORKING: 'not_working',
 } as const;
 
+// Amenity Booking Status
+export const BOOKING_STATUS = {
+  PENDING: 'pending',
+  APPROVED: 'approved',
+  REJECTED: 'rejected',
+  CANCELLED: 'cancelled',
+  COMPLETED: 'completed',
+} as const;
+
+// Allowed amenity slot durations (minutes)
+export const SLOT_DURATIONS = [30, 60, 120] as const;
+
+// Amenity booking refund status
+export const REFUND_STATUS = {
+  NOT_APPLICABLE: 'not_applicable',
+  PENDING_REFUND: 'pending_refund',
+  REFUNDED: 'refunded',
+  FORFEITED: 'forfeited',
+} as const;
+
 // Society Info
 export const SOCIETY_NAME = 'Rajarshi Darshan';
 export const SOCIETY_TAGLINE = 'Society Management';
