@@ -1082,3 +1082,76 @@ exports.sendPasswordResetConfirmation = async (data) => {
     throw error;
   }
 };
+
+// ============================================================================
+// AMENITY BOOKING NOTIFICATIONS
+//
+// These are centralized stubs for now (console only) so controllers don't
+// scatter email copy around. When real emails are wired up, implement the
+// Brevo send call inside each function just like the functions above.
+// They must NOT throw into the request flow; failures are logged and swallowed.
+// ============================================================================
+
+const safeLog = (label, payload) => {
+  try {
+    console.log(`[booking-notify:${label}]`, JSON.stringify(payload));
+  } catch (_e) {
+    console.log(`[booking-notify:${label}]`);
+  }
+};
+
+/**
+ * Notify a resident that their booking was created (pending approval).
+ * @param {Object} data
+ * @param {string} data.email
+ * @param {string} data.name
+ * @param {string} data.flat_no
+ * @param {string} data.amenity_name
+ * @param {string} data.booking_date
+ * @param {string} data.start_time
+ * @param {string} data.end_time
+ */
+exports.notifyBookingCreated = async (data) => {
+  // TODO: implement real email via Brevo (copy centralized here, not in controller)
+  safeLog('created', data);
+};
+
+/**
+ * Notify a resident that their booking was reviewed (approved/rejected).
+ * @param {Object} data
+ * @param {string} data.email
+ * @param {string} data.name
+ * @param {string} data.flat_no
+ * @param {string} data.amenity_name
+ * @param {string} data.booking_date
+ * @param {string} data.start_time
+ * @param {string} data.end_time
+ * @param {string} data.status - 'approved' | 'rejected'
+ * @param {string} [data.admin_notes]
+ * @param {string} [data.reviewed_by]
+ */
+exports.notifyBookingReviewed = async (data) => {
+  // TODO: implement real email via Brevo
+  safeLog('reviewed', data);
+};
+
+/**
+ * Notify a resident that their booking was cancelled and a refund was computed.
+ * @param {Object} data
+ * @param {string} data.email
+ * @param {string} data.name
+ * @param {string} data.flat_no
+ * @param {string} data.amenity_name
+ * @param {string} data.booking_date
+ * @param {string} data.start_time
+ * @param {string} data.end_time
+ * @param {string} [data.cancel_reason]
+ * @param {number} data.refund_deposit_amount - fen
+ * @param {number} data.refund_usage_fee - fen
+ * @param {number} data.penalty_amount - fen
+ * @param {string} data.refund_status
+ */
+exports.notifyBookingCancelled = async (data) => {
+  // TODO: implement real email via Brevo
+  safeLog('cancelled', data);
+};

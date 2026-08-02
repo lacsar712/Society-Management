@@ -47,6 +47,20 @@ export const ASSET_STATUS = {
   NOT_WORKING: 'not_working',
 } as const;
 
+// Amenity slot duration allowed values (minutes)
+export const SLOT_DURATIONS = [30, 60, 120] as const;
+
+// Amenity booking status
+export const AMENITY_BOOKING_STATUS = {
+  PENDING: 'pending',
+  APPROVED: 'approved',
+  REJECTED: 'rejected',
+  CANCELLED: 'cancelled',
+  COMPLETED: 'completed',
+} as const;
+
+export type BookingStatus = (typeof AMENITY_BOOKING_STATUS)[keyof typeof AMENITY_BOOKING_STATUS];
+
 // Society Info
 export const SOCIETY_NAME = 'Rajarshi Darshan';
 export const SOCIETY_TAGLINE = 'Society Management';
