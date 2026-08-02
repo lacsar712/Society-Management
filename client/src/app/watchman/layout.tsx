@@ -6,7 +6,7 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { useEmergency } from '@/hooks/useEmergency';
-import { Building2, Home, ClipboardList, Siren, LogOut } from 'lucide-react';
+import { Building2, Home, ClipboardList, Siren, LogOut, CalendarClock } from 'lucide-react';
 
 export default function WatchmanLayout({
   children,
@@ -54,6 +54,7 @@ export default function WatchmanLayout({
   const navItems = [
     { href: '/watchman', label: 'Home', icon: Home },
     { href: '/watchman/gate-log', label: 'Gate Log', icon: ClipboardList },
+    { href: '/watchman/bookings', label: 'Bookings', icon: CalendarClock },
     { href: '/watchman/emergency', label: 'Emergency', icon: Siren },
   ];
 
