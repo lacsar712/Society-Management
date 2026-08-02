@@ -19,6 +19,9 @@ import {
   Shield,
   MoreHorizontal,
   X,
+  CalendarClock,
+  CalendarCheck,
+  CalendarDays,
 } from 'lucide-react';
 
 interface NavItem {
@@ -32,6 +35,7 @@ const navItems: NavItem[] = [
   { href: '/', label: 'Dashboard', icon: <LayoutDashboard className="w-5 h-5" /> },
   { href: '/maintenance', label: 'Maintenance', icon: <CreditCard className="w-5 h-5" /> },
   { href: '/complaints', label: 'My Complaints', icon: <MessageSquare className="w-5 h-5" /> },
+  { href: '/amenities', label: 'Amenities', icon: <CalendarClock className="w-5 h-5" /> },
   { href: '/emergency', label: 'Emergency', icon: <AlertTriangle className="w-5 h-5" /> },
 ];
 
@@ -40,6 +44,9 @@ const adminItems: NavItem[] = [
   { href: '/admin/payments', label: 'All Payments', icon: <BarChart3 className="w-5 h-5" />, roles: ['manager', 'admin'] },
   { href: '/admin/complaints', label: 'All Complaints', icon: <FileText className="w-5 h-5" />, roles: ['manager', 'admin'] },
   { href: '/admin/assets', label: 'Assets', icon: <Settings className="w-5 h-5" />, roles: ['manager', 'admin'] },
+  { href: '/admin/amenities', label: 'Amenities', icon: <CalendarClock className="w-5 h-5" />, roles: ['manager', 'admin'] },
+  { href: '/admin/bookings', label: 'Bookings', icon: <CalendarCheck className="w-5 h-5" />, roles: ['manager', 'admin'] },
+  { href: '/admin/schedule', label: 'Schedule', icon: <CalendarDays className="w-5 h-5" />, roles: ['manager', 'admin'] },
 ];
 
 // Mobile bottom navigation items (limited for mobile UX)
@@ -47,6 +54,7 @@ const mobileNavItems: NavItem[] = [
   { href: '/', label: 'Home', icon: <Home className="w-5 h-5" /> },
   { href: '/maintenance', label: 'Bills', icon: <CreditCard className="w-5 h-5" /> },
   { href: '/complaints', label: 'Complaints', icon: <MessageSquare className="w-5 h-5" /> },
+  { href: '/amenities', label: 'Book', icon: <CalendarClock className="w-5 h-5" /> },
   { href: '/emergency', label: 'SOS', icon: <AlertTriangle className="w-5 h-5" /> },
 ];
 

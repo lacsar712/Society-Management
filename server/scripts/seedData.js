@@ -24,6 +24,7 @@ const LiftEmergency = require('../models/LiftEmergency');
 const Complaint = require('../models/Complaint');
 const GateLog = require('../models/GateLog');
 const Asset = require('../models/Asset');
+const Amenity = require('../models/Amenity');
 
 // MongoDB connection
 const connectDB = require('../config/db');
@@ -250,6 +251,50 @@ const assetsData = [
         done_by: 'Kirloskar Service Center'
       }
     ]
+  }
+];
+
+// ============================================
+// AMENITIES SEED DATA
+// Monetary amounts are stored in integer fen/paise (1 yuan = 100 fen)
+// ============================================
+
+const amenitiesData = [
+  {
+    name: 'Clubhouse',
+    description: 'Air-conditioned community hall for parties, meetings and gatherings. Seating and tables available.',
+    location: 'Ground Floor, Clubhouse Building',
+    capacity: 1,
+    slot_duration_minutes: 60,
+    open_time: '08:00',
+    close_time: '22:00',
+    deposit_amount: 50000, // ¥500
+    usage_fee: 20000,     // ¥200 per slot
+    is_active: true
+  },
+  {
+    name: 'Rooftop Garden',
+    description: 'Open-air rooftop garden ideal for small celebrations and morning yoga.',
+    location: 'Terrace, Tower A',
+    capacity: 2,
+    slot_duration_minutes: 60,
+    open_time: '06:00',
+    close_time: '22:00',
+    deposit_amount: 20000, // ¥200
+    usage_fee: 0,
+    is_active: true
+  },
+  {
+    name: 'Community Gym',
+    description: 'Fully equipped gym with treadmills, weights and cross-trainers.',
+    location: 'Basement Level, Tower B',
+    capacity: 3,
+    slot_duration_minutes: 60,
+    open_time: '05:30',
+    close_time: '23:00',
+    deposit_amount: 0,
+    usage_fee: 0,
+    is_active: true
   }
 ];
 
@@ -501,6 +546,9 @@ async function seedDatabase() {
       
       await Asset.deleteMany({});
       console.log('   ✓ Assets cleared');
+
+      await Amenity.deleteMany({});
+      console.log('   ✓ Amenities cleared');
       
       // Only delete seeded users (not manager/admin that were manually created)
       await User.deleteMany({ 
@@ -559,6 +607,26 @@ async function seedDatabase() {
       const asset = new Asset(assetData);
       await asset.save();
       console.log(`   ✓ Created asset: ${assetData.name} (${assetData.type}) - ${assetData.status}`);
+    }
+    console.log('');
+
+    // ----------------------------------------
+    // 2b. Seed Amenities
+    // ----------------------------------------
+    console.log('🏛️  Seeding Amenities...');
+    for (const amenityData of amenitiesData) {
+      const existingAmenity = await Amenity.findOne({ name: amenityData.name });
+      if (existingAmenity) {
+        console.log(`   ⏭️  Amenity "${amenityData.name}" already exists, skipping`);
+        continue;
+      }
+
+      const amenity = new Amenity({
+        ...amenityData,
+        created_by: manager ? manager._id : createdUsers[0]._id
+      });
+      await amenity.save();
+      console.log(`   ✓ Created amenity: ${amenityData.name} (capacity ${amenityData.capacity}, ${amenityData.slot_duration_minutes} min slots)`);
     }
     console.log('');
 
@@ -693,6 +761,7 @@ async function seedDatabase() {
     console.log('\n📊 Summary:');
     console.log(`   • Users: ${createdUsers.length} residents/admins + 1 watchman`);
     console.log(`   • Assets: ${assetsData.length} (lift, pumps, generator)`);
+    console.log(`   • Amenities: ${amenitiesData.length} (clubhouse, rooftop, gym)`);
     console.log(`   • Maintenance: ${residentsAndAdmins.length * 4} records`);
     console.log(`   • Payment Logs: ${residentsAndAdmins.length * 3} records`);
     console.log(`   • Complaints: ${complaintsData.length}`);

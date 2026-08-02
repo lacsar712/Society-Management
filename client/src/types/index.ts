@@ -129,3 +129,107 @@ export interface Asset {
   createdAt: string;
   updatedAt: string;
 }
+
+// Amenity Types
+export interface Amenity {
+  _id: string;
+  name: string;
+  description: string | null;
+  location: string;
+  capacity: number;
+  slot_duration_minutes: 30 | 60 | 120;
+  open_time: string;
+  close_time: string;
+  deposit_amount: number;
+  usage_fee: number;
+  is_active: boolean;
+  blackout_dates: string[];
+  created_by: User | string;
+  created_at: string;
+  updated_at: string;
+}
+
+export type BookingStatus = 'pending' | 'approved' | 'rejected' | 'cancelled' | 'completed';
+
+export type RefundStatus = 'not_applicable' | 'pending_refund' | 'refunded' | 'forfeited';
+
+export interface AmenityBooking {
+  _id: string;
+  amenity_id: Amenity | string;
+  user_id: User | string;
+  flat_no: string;
+  booking_date: string;
+  start_time: string;
+  end_time: string;
+  status: BookingStatus;
+  purpose: string;
+  attendee_count: number;
+  deposit_amount: number;
+  usage_fee: number;
+  total_amount: number;
+  admin_notes: string | null;
+  reviewed_by: User | string | null;
+  reviewed_at: string | null;
+  cancelled_at: string | null;
+  cancel_reason: string | null;
+  refund_deposit_amount: number;
+  refund_usage_fee: number;
+  penalty_amount: number;
+  refund_status: RefundStatus;
+  is_on_blackout?: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface RefundPreview {
+  status: BookingStatus;
+  refund_deposit_amount: number;
+  refund_usage_fee: number;
+  penalty_amount: number;
+  refund_status: RefundStatus;
+  hours_until_start: number | null;
+}
+
+export interface AvailabilitySlot {
+  start_time: string;
+  end_time: string;
+  capacity: number;
+  booked: number;
+  remaining: number;
+}
+
+export interface ScheduleOccupiedSegment {
+  booking_id: string;
+  start_time: string;
+  end_time: string;
+  status: BookingStatus;
+  flat_no: string;
+  attendee_count: number;
+}
+
+export interface AmenitySchedule {
+  amenity_id: string;
+  booking_date: string;
+  name: string;
+  open_time: string;
+  close_time: string;
+  slot_duration_minutes: number;
+  capacity: number;
+  is_active: boolean;
+  blackout: boolean;
+  occupied: ScheduleOccupiedSegment[];
+  remaining_capacity_by_slot: AvailabilitySlot[];
+}
+
+export interface TodayBooking {
+  booking_id: string;
+  amenity_name: string;
+  location: string | null;
+  flat_no: string;
+  resident_name: string;
+  start_time: string;
+  end_time: string;
+  purpose: string;
+  attendee_count: number;
+  booking_date: string;
+}
