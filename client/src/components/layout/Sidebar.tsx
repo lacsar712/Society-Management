@@ -19,6 +19,9 @@ import {
   Shield,
   MoreHorizontal,
   X,
+  CalendarCheck,
+  CalendarClock,
+  Building2,
 } from 'lucide-react';
 
 interface NavItem {
@@ -32,6 +35,8 @@ const navItems: NavItem[] = [
   { href: '/', label: 'Dashboard', icon: <LayoutDashboard className="w-5 h-5" /> },
   { href: '/maintenance', label: 'Maintenance', icon: <CreditCard className="w-5 h-5" /> },
   { href: '/complaints', label: 'My Complaints', icon: <MessageSquare className="w-5 h-5" /> },
+  { href: '/amenities', label: 'Amenities', icon: <CalendarCheck className="w-5 h-5" />, roles: ['resident', 'manager', 'admin'] },
+  { href: '/amenities/my-bookings', label: 'My Bookings', icon: <CalendarClock className="w-5 h-5" />, roles: ['resident', 'manager', 'admin'] },
   { href: '/emergency', label: 'Emergency', icon: <AlertTriangle className="w-5 h-5" /> },
 ];
 
@@ -40,6 +45,9 @@ const adminItems: NavItem[] = [
   { href: '/admin/payments', label: 'All Payments', icon: <BarChart3 className="w-5 h-5" />, roles: ['manager', 'admin'] },
   { href: '/admin/complaints', label: 'All Complaints', icon: <FileText className="w-5 h-5" />, roles: ['manager', 'admin'] },
   { href: '/admin/assets', label: 'Assets', icon: <Settings className="w-5 h-5" />, roles: ['manager', 'admin'] },
+  { href: '/admin/amenities', label: 'Amenities', icon: <Building2 className="w-5 h-5" />, roles: ['manager', 'admin'] },
+  { href: '/admin/schedule', label: 'Amenity Schedule', icon: <CalendarClock className="w-5 h-5" />, roles: ['manager', 'admin'] },
+  { href: '/admin/bookings', label: 'Booking Requests', icon: <CalendarCheck className="w-5 h-5" />, roles: ['manager', 'admin'] },
 ];
 
 // Mobile bottom navigation items (limited for mobile UX)
@@ -85,7 +93,9 @@ export default function Sidebar() {
             <p className="text-xs font-medium text-slate-500 uppercase tracking-wider px-3 mb-3">
               Main Menu
             </p>
-            {navItems.map((item) => (
+            {navItems
+              .filter((item) => !item.roles || (user && item.roles.includes(user.role)))
+              .map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
