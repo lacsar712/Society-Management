@@ -17,6 +17,8 @@ const emergencyRoutes = require('./routes/emergency.routes');
 const complaintRoutes = require('./routes/complaint.routes');
 const gatelogRoutes = require('./routes/gatelog.routes');
 const assetRoutes = require('./routes/asset.routes');
+const amenityRoutes = require('./routes/amenity.routes');
+const amenityBookingRoutes = require('./routes/amenityBooking.routes');
 
 // Import cron jobs
 const initCronJobs = require('./jobs');
@@ -71,6 +73,8 @@ app.use('/api/emergency', emergencyRoutes);
 app.use('/api/complaints', complaintRoutes);
 app.use('/api/gatelog', gatelogRoutes);
 app.use('/api/assets', assetRoutes);
+app.use('/api/amenities', amenityRoutes);
+app.use('/api/amenity-bookings', amenityBookingRoutes);
 
 // 404 handler
 app.use((req, res, next) => {

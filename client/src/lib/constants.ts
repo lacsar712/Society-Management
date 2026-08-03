@@ -47,6 +47,44 @@ export const ASSET_STATUS = {
   NOT_WORKING: 'not_working',
 } as const;
 
+// Amenity slot durations (minutes)
+export const AMENITY_SLOT_DURATIONS = [30, 60, 120] as const;
+
+// Booking Status
+export const BOOKING_STATUS = {
+  PENDING: 'pending',
+  APPROVED: 'approved',
+  REJECTED: 'rejected',
+  CANCELLED: 'cancelled',
+  COMPLETED: 'completed',
+} as const;
+
+export type BookingStatus = (typeof BOOKING_STATUS)[keyof typeof BOOKING_STATUS];
+
+// Refund Status (mirrors server/utils/constants.js REFUND_STATUS)
+export const REFUND_STATUS = {
+  NOT_APPLICABLE: 'not_applicable',
+  PENDING_REFUND: 'pending_refund',
+  REFUNDED: 'refunded',
+  FORFEITED: 'forfeited',
+} as const;
+
+export type RefundStatus = (typeof REFUND_STATUS)[keyof typeof REFUND_STATUS];
+
+// Money is stored as integer paise across the API.
+export const PAISE_PER_RUPEE = 100;
+
+export const formatPaiseToRupees = (paise: number): string => {
+  const rupees = (paise / PAISE_PER_RUPEE).toFixed(2);
+  return `₹${Number(rupees).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+};
+
+export const rupeesToPaise = (rupees: number | string): number => {
+  const n = typeof rupees === 'string' ? parseFloat(rupees) : rupees;
+  if (Number.isNaN(n)) return 0;
+  return Math.round(n * PAISE_PER_RUPEE);
+};
+
 // Society Info
 export const SOCIETY_NAME = 'Rajarshi Darshan';
 export const SOCIETY_TAGLINE = 'Society Management';

@@ -54,6 +54,44 @@ const ASSET_STATUS = {
   NOT_WORKING: 'not_working'
 };
 
+// Amenity slot durations (minutes)
+const AMENITY_SLOT_DURATIONS = [30, 60, 120];
+
+// Amenity booking status
+const BOOKING_STATUS = {
+  PENDING: 'pending',
+  APPROVED: 'approved',
+  REJECTED: 'rejected',
+  CANCELLED: 'cancelled',
+  COMPLETED: 'completed'
+};
+
+// Booking statuses that occupy a slot when checking conflicts
+const BOOKING_OCCUPYING_STATUSES = [
+  BOOKING_STATUS.PENDING,
+  BOOKING_STATUS.APPROVED
+];
+
+// Booking statuses that can be cancelled by the resident/admin
+const BOOKING_CANCELLABLE_STATUSES = [
+  BOOKING_STATUS.PENDING,
+  BOOKING_STATUS.APPROVED
+];
+
+// Booking refund lifecycle
+const REFUND_STATUS = {
+  NOT_APPLICABLE: 'not_applicable',
+  PENDING_REFUND: 'pending_refund',
+  REFUNDED: 'refunded',
+  FORFEITED: 'forfeited'
+};
+
+// Cancellation refund policy hour buckets (hours between cancel time and booking start)
+const REFUND_POLICY = {
+  FULL_REFUND_HOURS: 48,     // >= 48h: 100% deposit + 100% usage
+  HALF_USAGE_REFUND_HOURS: 24 // >= 24h and <48h: 100% deposit + 50% usage; <24h: 50% deposit, usage forfeited
+};
+
 module.exports = {
   MONTHLY_MAINTENANCE_AMOUNT,
   LATE_FEE_AMOUNT,
@@ -64,5 +102,11 @@ module.exports = {
   COMPLAINT_STATUS,
   EMERGENCY_STATUS,
   ASSET_TYPES,
-  ASSET_STATUS
+  ASSET_STATUS,
+  AMENITY_SLOT_DURATIONS,
+  BOOKING_STATUS,
+  BOOKING_OCCUPYING_STATUSES,
+  BOOKING_CANCELLABLE_STATUSES,
+  REFUND_STATUS,
+  REFUND_POLICY
 };
